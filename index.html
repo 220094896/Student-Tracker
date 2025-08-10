@@ -1,12 +1,12 @@
 
-    <!DOCTYPE html>
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <title>Subject Tracker</title>
   <style>
-     body {
+    
+        body {
       font-family: Arial, sans-serif;
       background-color: #f5f5f5;
       padding: 20px;
@@ -85,7 +85,8 @@
       text-decoration: none;
       font-weight: bold;
     }
-   </style>
+
+  </style>
 </head>
 <body>
 
@@ -132,10 +133,13 @@
       const block = document.createElement("div");
       block.className = "topic-block";
       block.innerHTML = `
-        <h3>${name}</h3>
-        <p><strong>Description:</strong> ${description}</p>
-        <p><strong>Due Date:</strong> ${dueDate}</p>
-      `;
+  <h3>${name}</h3>
+  <p><strong>Description:</strong> ${description}</p>
+  <p><strong>Due Date:</strong> ${dueDate}</p>
+  <button onclick="this.parentElement.remove()">Delete</button>
+`;
+
+
 
       container.appendChild(block);
 

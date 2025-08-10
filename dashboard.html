@@ -1,213 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Results Tracker</title>
-  <style>
-      body {
-      font-family: Arial, sans-serif;
-      background-color: #f5f5f5;
-      padding: 20px;
-      margin: 0;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background-color: #333;
-      color: white;
-      padding: 15px 20px;
-      border-radius: 8px;
-      margin-bottom: 20px;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 22px;
-    }
-
-    .section {
-      background-color: #f0f0f0;
-      padding: 20px;
-      border-radius: 8px;
-      margin-bottom: 20px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-
-    .form-group {
-      margin-bottom: 15px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 5px;
-      font-weight: bold;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 8px;
-      border-radius: 5px;
-      border: 1px solid #ccc;
-    }
-
-    button {
-      background-color: #555;
-      color: white;
-      padding: 10px 20px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .result-block {
-      border: 1px solid #ccc;
-      padding: 15px;
-      border-radius: 8px;
-      background-color: #e0e0e0;
-      margin-top: 15px;
-    }
-
-    .result-block h3 {
-      margin-top: 0;
-      color: #333;
-    }
-
-    .back-button {
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-    }
-  
- 
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d9d9d9;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            background: #a6a6a6;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select, button {
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #888;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #555;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #999;
+            text-align: left;
+        }
+        th {
+            background-color: #808080;
+            color: white;
+        }
+        .delete-btn {
+            background-color: darkred;
+            border: none;
+            padding: 5px 8px;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .delete-btn:hover {
+            background-color: red;
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <a href="#" class="back-button">← Back</a>
-    <h1>Results Tracker</h1>
-  </header>
+<h1>Results Tracker</h1>
 
-  <!-- Year Result Section -->
-  <div class="section">
-    <h2>Year Result</h2>
-    <div class="form-group">
-      <label for="yearMark">Year Mark:</label>
-      <input type="number" id="yearMark">
-    </div>
-    <div class="form-group">
-      <label for="termWeights">Term Weights (%):</label>
-      <input type="number" id="termWeights">
-    </div>
-    <div class="form-group">
-      <label for="weightedTermMarks">Weighted Term Marks:</label>
-      <input type="number" id="weightedTermMarks">
-    </div>
-    <button onclick="addYearResult()">Add Year Result</button>
-    <div id="yearResultList"></div>
-  </div>
+<!-- YEAR RESULTS SECTION -->
+<div class="container">
+    <h2>Year Results</h2>
+    <label>Year Mark:</label>
+<input type="text" id="yearMark" readonly>
 
-  <!-- Term Result Section -->
-  <div class="section">
-    <h2>Term Result</h2>
-    <div class="form-group">
-      <label for="termFinalMark">Term Final Mark:</label>
-      <input type="number" id="termFinalMark">
-    </div>
-    <button onclick="addTermResult()">Add Term Result</button>
-    <div id="termResultList"></div>
-  </div>
 
-  <!-- Topic Result Section -->
-  <div class="section">
-    <h2>Topic Result</h2>
-    <div class="form-group">
-      <label for="topicName">Topic Name:</label>
-      <input type="text" id="topicName">
-    </div>
-    <div class="form-group">
-      <label for="topicWeight">Topic Weight (%):</label>
-      <input type="number" id="topicWeight">
-    </div>
-    <div class="form-group">
-      <label for="topicMark">Topic Mark:</label>
-      <input type="number" id="topicMark">
-    </div>
-    <div class="form-group">
-      <label for="topicWeightedMark">Topic Weighted Mark:</label>
-      <input type="number" id="topicWeightedMark">
-    </div>
+    <!-- OUTPUT: YEAR RESULTS -->
+    <!-- OUTPUT SECTION START -->
+    <table id="yearResultsTable">
+        <thead>
+            <tr>
+                <th>Year Mark</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- TERM RESULTS SECTION -->
+<div class="container">
+    <h2>Term Results</h2>
+    
+<label>Term 1:</label>
+<input type="number" id="term1Weight">
+<label>Term 2:</label>
+<input type="number" id="term2Weight">
+<label>Term 3:</label>
+<input type="number" id="term3Weight">
+<label>Term 4:</label>
+<input type="number" id="term4Weight">
+
+    <!-- OUTPUT: TERM RESULTS -->
+    <!-- OUTPUT SECTION START -->
+    <table id="termResultsTable">
+        <thead>
+            <tr>
+                <th>Term</th>
+                <th>Weight</th>
+                <th>Term Mark</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- TOPIC RESULTS SECTION -->
+<div class="container">
+    <h2>Topic Results</h2>
+    <label>Topic Name:</label>
+    <input type="text" id="topicName">
+
+    <label>Topic Weight:</label>
+    <input type="number" id="topicWeight">
+
+    <label>Topic Mark:</label>
+    <input type="number" id="topicMark">
+
+    <label>Term:</label>
+    <select id="topicTerm">
+        <option value="1">Term 1</option>
+        <option value="2">Term 2</option>
+        <option value="3">Term 3</option>
+        <option value="4">Term 4</option>
+    </select>
+
     <button onclick="addTopicResult()">Add Topic Result</button>
-    <div id="topicResultList"></div>
-  </div>
 
-  <script>
-    function addYearResult() {
-      const yearMark = document.getElementById("yearMark").value;
-      const termWeights = document.getElementById("termWeights").value;
-      const weightedTermMarks = document.getElementById("weightedTermMarks").value;
+    <!-- OUTPUT: TOPIC RESULTS -->
+    <!-- OUTPUT SECTION START -->
+    <table id="topicResultsTable">
+        <thead>
+            <tr>
+                <th>Topic</th>
+                <th>Weight</th>
+                <th>Mark</th>
+                <th>Term</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
 
-      if (!yearMark || !termWeights || !weightedTermMarks) {
-        alert("Please fill in all Year Result fields.");
+<script>
+function addTopicResult() {
+    const topic = document.getElementById('topicName').value;
+    const weight = document.getElementById('topicWeight').value;
+    const mark = document.getElementById('topicMark').value;
+    const term = document.getElementById('topicTerm').value;
+
+    if (!topic || !weight || !mark) {
+        alert("Please fill in all topic fields");
         return;
-      }
-
-      const container = document.getElementById("yearResultList");
-      const block = document.createElement("div");
-      block.className = "result-block";
-      block.innerHTML = `
-        <h3>Year Result</h3>
-        <p><strong>Year Mark:</strong> ${yearMark}</p>
-        <p><strong>Term Weights:</strong> ${termWeights}%</p>
-        <p><strong>Weighted Term Marks:</strong> ${weightedTermMarks}</p>
-      `;
-      container.appendChild(block);
     }
 
-    function addTermResult() {
-      const termFinalMark = document.getElementById("termFinalMark").value;
+    const table = document.getElementById('topicResultsTable').querySelector('tbody');
+    const row = table.insertRow();
 
-      if (!termFinalMark) {
-        alert("Please enter Term Final Mark.");
-        return;
-      }
+    row.insertCell(0).textContent = topic;
+    row.insertCell(1).textContent = weight;
+    row.insertCell(2).textContent = mark;
+    row.insertCell(3).textContent = term;
 
-      const container = document.getElementById("termResultList");
-      const block = document.createElement("div");
-      block.className = "result-block";
-      block.innerHTML = `
-        <h3>Term Result</h3>
-        <p><strong>Term Final Mark:</strong> ${termFinalMark}</p>
-      `;
-      container.appendChild(block);
-    }
+    // Add delete button
+    const deleteCell = row.insertCell(4);
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = "Delete";
+    deleteBtn.classList.add("delete-btn");
+    deleteBtn.onclick = () => row.remove();
+    deleteCell.appendChild(deleteBtn);
 
-    function addTopicResult() {
-      const topicName = document.getElementById("topicName").value;
-      const topicWeight = document.getElementById("topicWeight").value;
-      const topicMark = document.getElementById("topicMark").value;
-      const topicWeightedMark = document.getElementById("topicWeightedMark").value;
-
-      if (!topicName || !topicWeight || !topicMark || !topicWeightedMark) {
-        alert("Please fill in all Topic Result fields.");
-        return;
-      }
-
-      const container = document.getElementById("topicResultList");
-      const block = document.createElement("div");
-      block.className = "result-block";
-      block.innerHTML = `
-        <h3>Topic Result</h3>
-        <p><strong>Topic:</strong> ${topicName}</p>
-        <p><strong>Weight:</strong> ${topicWeight}%</p>
-        <p><strong>Mark:</strong> ${topicMark}</p>
-        <p><strong>Weighted Mark:</strong> ${topicWeightedMark}</p>
-      `;
-      container.appendChild(block);
-    }
-  </script>
+    document.getElementById('topicName').value = '';
+    document.getElementById('topicWeight').value = '';
+    document.getElementById('topicMark').value = '';
+}
+</script>
 
 </body>
 </html>
